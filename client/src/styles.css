@@ -1,0 +1,185 @@
+/* A snowy violet dusk, lit by coloured bulbs. */
+:root {
+  --rose: #d1285f;
+  --yolk: #ffd166;
+  --plum: #262a68;
+  --sky: #e6e8fb;
+  --paper: #fffdfa;
+  --error: #b00020;
+  --display: 'Shrikhand', serif;
+  --gutter: clamp(20px, 5vw, 72px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: #1b1f56; }
+body { margin: 0; color: #fff; font: 400 18px/1.55 'Hind', system-ui, sans-serif; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.08; text-wrap: balance; }
+canvas { display: block; width: 100%; height: auto; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+main :focus-visible, .top :focus-visible, .lights-switch:focus-visible { outline-color: var(--yolk); }
+.panel :focus-visible, .steps :focus-visible { outline-color: var(--plum); }
+
+/* The night behind everything */
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(#141846, #35308a 48%, #7d4b9e 78%, #a4568f); }
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hills { position: absolute; inset: auto 0 0; width: 100%; height: min(38vh, 300px); }
+.lights { position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 100px; display: flex; overflow: hidden; pointer-events: none; }
+.lights svg { flex: none; overflow: visible; }
+.bulb { color: #ffd166; }
+.bulb-1 { color: #ff7ea0; } .bulb-2 { color: #7ddcff; } .bulb-3 { color: #a5f0bb; } .bulb-4 { color: #cdaaff; }
+.glass { fill: currentColor; }
+.glow { opacity: .75; }
+.lights-twinkle .bulb { animation: bulb 2.8s calc(var(--n) * -.61s) infinite ease-in-out; }
+.lights-chase .bulb { animation: bulb 1.6s calc(var(--n) * .16s) infinite linear; }
+.lights-off .glow { opacity: 0; }
+.lights-off .glass { fill: #595c93; }
+@keyframes bulb { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+.lights-switch {
+  position: absolute; z-index: 3; top: 104px; right: var(--gutter); padding: 7px 14px 5px; cursor: pointer; font-size: .95rem;
+  border: 0; border-radius: 4px; background: #11153f; color: #fff;
+}
+
+.top { position: relative; z-index: 3; padding: 98px var(--gutter) 14px; }
+.top a { font-family: var(--display); font-size: 1.35rem; color: var(--yolk); text-decoration: none; }
+
+.button {
+  display: inline-block; border: 0; border-radius: 4px; padding: 13px 24px 11px; cursor: pointer;
+  background: var(--rose); color: #fff; font-weight: 600; text-decoration: none; text-align: center;
+  box-shadow: 0 4px 0 #8a1238; transition: transform .1s, box-shadow .1s;
+}
+.button:active { transform: translateY(4px); box-shadow: 0 0 0 #8a1238; }
+.button:disabled { background: #6b6d92; color: #fff; box-shadow: none; cursor: not-allowed; }
+.button-yolk { background: var(--yolk); color: var(--plum); box-shadow: 0 4px 0 #a86a12; }
+.button-quiet { background: #fff; color: var(--plum); box-shadow: inset 0 0 0 2px var(--plum); }
+.button-quiet:active { box-shadow: inset 0 0 0 2px var(--plum); transform: none; background: var(--sky); }
+.button-quiet:disabled { background: transparent; color: #7d6a83; box-shadow: inset 0 0 0 2px #7d6a83; }
+.link-button { background: none; border: 0; padding: 6px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; color: #fff; }
+.panel .link-button { color: var(--plum); }
+
+/* Home */
+/* No background here: the snow shows through. */
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 48px; padding: 0 var(--gutter) 90px; }
+.hero-text { position: relative; z-index: 1; }
+.hero h1 { font-size: clamp(2.7rem, 6.1vw, 5.6rem); }
+.hero-text > p:not(.countdown) { max-width: 33em; margin: 26px 0 30px; font-size: 1.15rem; }
+.countdown { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 34px; font-variant-numeric: tabular-nums; }
+.countdown b { font-size: 1.5rem; font-weight: 600; color: var(--yolk); }
+.countdown-end { align-self: flex-end; padding-bottom: 3px; }
+.hero-card-wrap { position: relative; display: grid; justify-items: center; gap: 22px; padding: 40px 0; }
+/* A halo of soft coloured light */
+.hero-card-wrap::before {
+  content: ''; position: absolute; inset: -14%; pointer-events: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent); mask-image: radial-gradient(closest-side, #000 45%, transparent);
+  background:
+    radial-gradient(circle at 30% 30%, rgb(255 150 200 / .6), transparent 48%),
+    radial-gradient(circle at 74% 34%, rgb(130 200 255 / .5), transparent 46%),
+    radial-gradient(circle at 52% 74%, rgb(255 209 130 / .5), transparent 48%);
+}
+.hero-card-wrap > * { position: relative; z-index: 1; }
+.hero-card { width: min(100%, 410px); padding: 7% 7% 0; color: #4a2f86; rotate: 4deg;
+  background: linear-gradient(140deg, #ffe3ef, #e6dcff 32%, #d3ecff 60%, #ffe0ea); box-shadow: 0 0 0 1px rgb(255 255 255 / .7), 0 0 60px rgb(255 200 235 / .55), 0 22px 40px rgb(15 15 60 / .5); }
+.hero-card-wrap .link-button { z-index: 2; background: var(--plum); padding: 8px 16px 6px; border-radius: 4px; }
+.hero-window { position: relative; }
+.hero-window::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 34px rgb(255 255 255 / .55); }
+/* Snow settled on the top edge of the card */
+.hero-card::before {
+  content: ''; position: absolute; left: -7px; right: -7px; top: -17px; height: 38px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 38' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M4 22C0 10 22 6 44 9 80-3 128 4 160 5c50-9 98 0 132 1 44-8 84-2 108 4 18 2 20 14 14 18-8 9-20 2-30 0-10 11-26 10-36 0-26 6-40 0-58 0-9 14-24 11-32 1-30 7-56 0-86 0-12 9-28 9-38 0-30 5-50 1-70 1-11 10-26 8-34-1-12 4-22 2-26-7z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.hero-photo { cursor: crosshair; touch-action: manipulation; }
+.hero-window .film { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; background: linear-gradient(135deg, #46525a, #2c353b); }
+
+.hero-caption { padding: 18px 0 26px; min-height: 92px; text-align: center; font: 400 1.6rem/1.3 'Kalam', cursive; }
+
+.film {
+  position: absolute; cursor: grab; touch-action: pan-y;
+  left: 7%; right: 7%; top: 5.754%; height: 70.685%;
+  background: linear-gradient(135deg, #46525a, #2c353b);
+}
+.frames { padding: 60px var(--gutter) 90px; }
+.frames h2, .steps h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.line { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 30px; }
+.line li { rotate: -1.2deg; }
+.line li:nth-child(even) { rotate: 1.3deg; }
+.line canvas { box-shadow: 0 0 30px rgb(255 200 235 / .3), 0 12px 24px rgb(15 15 60 / .45); }
+
+.steps { position: relative; margin-top: 60px; background: #f7f8ff; color: var(--plum); padding: 40px var(--gutter) 92px; }
+/* The top edge is a snow drift */
+.steps::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 70px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'%3E%3Cpath fill='%23f7f8ff' d='M0 70V38C150 4 300 10 470 34s300 20 470-6 330-26 500 14v28z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.steps ol { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin: 0; padding: 36px 0 44px; }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); display: block; font: 400 4.2rem/1 var(--display); color: var(--rose); }
+.steps h3 { font-size: 1.3rem; margin: 10px 0 4px; line-height: 1.3; }
+.steps li p { max-width: 30em; }
+
+/* Calendar */
+.make { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(28px, 5vw, 80px); align-items: start; max-width: 1280px; margin: 0 auto; padding: 12px var(--gutter) 80px; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 18px; }
+.make .stage { position: sticky; top: 24px; }
+.wall { position: relative; width: min(100%, 560px, 56vh); margin-top: 14px; perspective: 1800px; }
+.wall > canvas { box-shadow: 0 0 54px rgb(255 205 238 / .4), 0 18px 32px rgb(15 15 60 / .5); }
+/* Wire binding along the top */
+.binding { position: absolute; z-index: 3; top: -13px; left: 3%; right: 3%; height: 27px; background: repeating-linear-gradient(90deg, transparent 0 14px, #dfe3f5 14px 18px, transparent 18px 21px, #9aa0c8 21px 24px); border-radius: 6px; }
+.sheet { position: absolute; inset: 0; z-index: 2; transform-origin: top; backface-visibility: hidden; }
+.sheet-away { animation: page-away .6s ease-in forwards; }
+.sheet-back { animation: page-away .6s ease-in reverse both; }
+@keyframes page-away { to { transform: rotateX(100deg); } }
+.painting { position: absolute; z-index: 2; left: 7.700%; right: 7.700%; top: 6.300%; height: 44.800%; display: grid; place-items: center; font-size: 1.3rem; font-weight: 600; background: rgb(38 42 104 / .72); animation: breathe 1.8s infinite alternate ease-in-out; }
+@keyframes breathe { from { opacity: 1; } to { opacity: .72; } }
+.turner { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: min(100%, 440px); font-size: 1.2rem; font-weight: 600; }
+.turner .button { min-width: 8em; }
+.upload { display: inline-flex; align-items: center; gap: 10px; }
+.months { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; width: 100%; }
+.months button { position: relative; border: 0; border-radius: 4px; padding: 9px 0 7px; background: var(--sky); cursor: pointer; }
+.months button[aria-current] { background: var(--plum); color: #fff; }
+.months i { position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
+.months button[aria-current] i { background: var(--yolk); }
+progress { width: 100%; height: 14px; accent-color: var(--rose); }
+.login-page { display: grid; justify-items: center; padding: 30px var(--gutter) 80px; }
+.login { width: min(100%, 480px); }
+
+.panel { background: var(--paper); color: var(--plum); padding: clamp(22px, 4vw, 40px); display: grid; gap: 16px; justify-items: start; }
+.panel h1 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+.panel section { display: grid; gap: 14px; justify-items: start; width: 100%; padding-top: 24px; margin-top: 8px; border-top: 2px solid var(--sky); }
+.panel section h2 { font: 600 1.3rem/1.2 'Hind', sans-serif; }
+.panel label { font-weight: 600; font-size: 1rem; }
+.panel input {
+  width: 100%; padding: 11px 14px 9px; border: 2px solid #8285b5; border-radius: 4px; background: #fff; resize: vertical;
+}
+.panel input::placeholder { color: #64668f; opacity: 1; }
+.panel input.code { font-size: 1.7rem; letter-spacing: .3em; max-width: 9em; }
+.row { display: flex; flex-wrap: wrap; gap: 12px 18px; }
+.hint { font-size: .95rem; color: #545684; }
+.error { color: var(--error); font-weight: 600; }
+.account { margin-top: 16px; font-size: .95rem; overflow-wrap: anywhere; }
+
+/* Owner page */
+.dev-note { background: #fff0c9; padding: 10px 14px 8px; }
+.admin { display: grid; gap: 28px; max-width: 1080px; margin: 0 auto; padding: 12px var(--gutter) 80px; }
+.table { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 18px 8px 0; border-top: 2px solid var(--sky); white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 40px; }
+  .hero-card { width: min(82%, 380px); }
+  .hero-card-wrap::before { inset: 0; }
+  .line { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 20px; }
+  .steps ol { grid-template-columns: 1fr; gap: 28px; }
+  .make { grid-template-columns: minmax(0, 1fr); }
+  .make .stage { position: static; }
+  .turner .button { min-width: 0; padding-inline: 18px; }
+  .top a { font-size: 1.1rem; }
+  .lights-switch { font-size: .85rem; padding-inline: 10px; }
+  .wall { width: min(100%, 460px); }
+  .top { padding-top: 104px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .sheet, .painting { animation-duration: .01s !important; animation-iteration-count: 1 !important; }
+  .lights .bulb { animation: none; }
+}
