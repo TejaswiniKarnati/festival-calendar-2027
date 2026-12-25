@@ -1,4 +1,5 @@
 # Festival Calendar 2027
+Live site: https://your-site-name.onrender.com
 
 People log in with their email, upload photos, and get a 12-page calendar for 2027. AI repaints each photo for that month's celebration. The finished calendar downloads as an A4 PDF.
 
